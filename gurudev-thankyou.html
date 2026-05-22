@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gurudev Ko Pranam</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:      #e8c96a;
+    --gold-dim:  rgba(232,201,106,0.35);
+    --gold-faint:rgba(232,201,106,0.08);
+    --rose:      #e8a0a0;
+    --rose-dim:  rgba(232,160,160,0.3);
+    --green:     #88d8b0;
+    --cream:     #e5d9c0;
+    --cream-dim: rgba(229,217,192,0.55);
+    --bg:        #060509;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    font-family: 'Noto Serif Devanagari', serif;
+    overflow-x: hidden;
+    color: var(--cream);
+  }
+
+  /* ── AMBIENT BG ── */
+  .bg-layers {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  }
+  .bg-layers::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 5%,  rgba(180,130,40,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 45% at 85% 95%,  rgba(120,60,160,0.10) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 35% at 50% 50%,  rgba(20,10,35,0.95)  0%, transparent 100%);
+  }
+
+  /* floating petals */
+  .petals { position:fixed; inset:0; z-index:0; pointer-events:none; }
+  .petal {
+    position: absolute;
+    width: 4px; height: 4px;
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    animation: petalFall linear infinite;
+  }
+  .petal:nth-child(1)  { background:rgba(232,201,106,0.25); left:8%;  animation-duration:12s; animation-delay:0s;   top:-10px; }
+  .petal:nth-child(2)  { background:rgba(232,160,160,0.2);  left:22%; animation-duration:16s; animation-delay:2s;   top:-10px; width:3px; height:3px; }
+  .petal:nth-child(3)  { background:rgba(232,201,106,0.2);  left:40%; animation-duration:14s; animation-delay:5s;   top:-10px; }
+  .petal:nth-child(4)  { background:rgba(136,216,176,0.2);  left:60%; animation-duration:18s; animation-delay:1s;   top:-10px; width:3px; height:3px; }
+  .petal:nth-child(5)  { background:rgba(232,201,106,0.15); left:75%; animation-duration:13s; animation-delay:3s;   top:-10px; }
+  .petal:nth-child(6)  { background:rgba(232,160,160,0.18); left:90%; animation-duration:17s; animation-delay:7s;   top:-10px; width:3px; height:3px; }
+  @keyframes petalFall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0);   opacity: 0; }
+    5%   { opacity: 0.8; }
+    95%  { opacity: 0.4; }
+    100% { transform: translateY(105vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .page {
+    position: relative; z-index: 1;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 60px 20px 80px;
+  }
+
+  /* ── DIYA HERO ── */
+  .hero {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: arise 1.4s ease both;
+  }
+  .diya {
+    font-size: 3.2rem;
+    display: block;
+    margin-bottom: 6px;
+    animation: flameDance 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px rgba(232,180,80,0.5));
+  }
+  @keyframes flameDance {
+    0%,100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 18px rgba(232,180,80,0.5)); }
+    50%      { transform: scale(1.08) rotate(2deg); filter: drop-shadow(0 0 30px rgba(232,180,80,0.8)); }
+  }
+
+  .hero-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--gold-dim);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.6rem, 5vw, 2.3rem);
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.45;
+    text-shadow: 0 0 50px rgba(232,201,106,0.3);
+    letter-spacing: 0.3px;
+  }
+  .hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--gold-dim);
+    margin-top: 10px;
+    letter-spacing: 2px;
+  }
+
+  .hero-rule {
+    display: flex; align-items: center; gap: 14px;
+    justify-content: center; margin-top: 22px;
+  }
+  .hero-rule span { display:block; height:1px; width:100px; background:linear-gradient(to right, transparent, var(--gold-dim), transparent); }
+  .hero-rule i { color:var(--gold); font-style:normal; font-size:0.75rem; }
+
+  /* ── OPENING SHLOKA ── */
+  .shloka-box {
+    background: var(--gold-faint);
+    border: 1px solid var(--gold-dim);
+    border-radius: 2px;
+    padding: 28px 32px;
+    text-align: center;
+    margin-bottom: 52px;
+    position: relative;
+    animation: arise 1.4s ease 0.3s both;
+  }
+  .shloka-box::before, .shloka-box::after {
+    content: '✦';
+    position: absolute;
+    color: var(--gold-dim);
+    font-size: 0.65rem;
+  }
+  .shloka-box::before { top: 10px; left: 14px; }
+  .shloka-box::after  { bottom: 10px; right: 14px; }
+  .shloka-box p {
+    font-size: 1.05rem;
+    line-height: 2.1;
+    color: var(--gold);
+    font-weight: 500;
+    text-shadow: 0 0 20px rgba(232,201,106,0.2);
+  }
+  .shloka-box .shloka-meaning {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--gold-dim);
+    margin-top: 12px;
+    line-height: 1.8;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .sec-divider {
+    display: flex; align-items: center; gap: 14px;
+    margin: 0 0 36px;
+    animation: arise 1s ease both;
+  }
+  .sec-divider span.ln { flex:1; height:1px; }
+  .sec-divider span.ln.l { background: linear-gradient(to right, transparent, var(--gold-dim)); }
+  .sec-divider span.ln.r { background: linear-gradient(to left,  transparent, var(--gold-dim)); }
+  .sec-divider span.label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.72rem;
+    color: var(--gold-dim);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── TEACHER CARDS ── */
+  .teachers-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 52px;
+  }
+
+  .teacher-card {
+    background: linear-gradient(135deg, rgba(20,14,30,0.9) 0%, rgba(14,10,22,0.95) 100%);
+    border-radius: 3px;
+    padding: 32px 34px;
+    position: relative;
+    overflow: hidden;
+    animation: arise 1s ease both;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .teacher-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 50px rgba(0,0,0,0.4);
+  }
+
+  /* card accent colors */
+  .teacher-card.jaydeep {
+    border: 1px solid rgba(232,201,106,0.2);
+    box-shadow: 0 0 40px rgba(232,201,106,0.04), inset 0 1px 0 rgba(232,201,106,0.08);
+  }
+  .teacher-card.jaydeep::before {
+    content: '';
+    position: absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .teacher-card.jaydeep .card-glow {
+    background: radial-gradient(circle, rgba(232,201,106,0.06) 0%, transparent 65%);
+  }
+
+  .teacher-card.suresh {
+    border: 1px solid rgba(136,216,176,0.18);
+    box-shadow: 0 0 40px rgba(136,216,176,0.04), inset 0 1px 0 rgba(136,216,176,0.07);
+  }
+  .teacher-card.suresh::before {
+    content: '';
+    position: absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(to right, transparent, var(--green), transparent);
+  }
+  .teacher-card.suresh .card-glow {
+    background: radial-gradient(circle, rgba(136,216,176,0.06) 0%, transparent 65%);
+  }
+
+  .teacher-card.maams {
+    border: 1px solid rgba(232,160,160,0.18);
+    box-shadow: 0 0 40px rgba(232,160,160,0.04), inset 0 1px 0 rgba(232,160,160,0.07);
+  }
+  .teacher-card.maams::before {
+    content: '';
+    position: absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+  }
+  .teacher-card.maams .card-glow {
+    background: radial-gradient(circle, rgba(232,160,160,0.06) 0%, transparent 65%);
+  }
+
+  .card-glow {
+    position: absolute;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    top: -80px; right: -60px;
+    pointer-events: none;
+  }
+
+  /* card inner */
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .card-icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    margin-top: 4px;
+    filter: drop-shadow(0 0 10px rgba(232,201,106,0.3));
+  }
+  .card-meta {}
+  .card-name {
+    font-size: 1.28rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.3px;
+  }
+  .jaydeep  .card-name { color: var(--gold); text-shadow: 0 0 25px rgba(232,201,106,0.25); }
+  .suresh   .card-name { color: var(--green); text-shadow: 0 0 25px rgba(136,216,176,0.25); }
+  .maams    .card-name { color: var(--rose);  text-shadow: 0 0 25px rgba(232,160,160,0.25); }
+
+  .card-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+  .jaydeep  .card-role { color: rgba(232,201,106,0.4); }
+  .suresh   .card-role { color: rgba(136,216,176,0.4); }
+  .maams    .card-role { color: rgba(232,160,160,0.4); }
+
+  .card-message {
+    font-size: 0.98rem;
+    line-height: 2.0;
+    color: var(--cream-dim);
+    font-weight: 300;
+    border-left: 2px solid;
+    padding-left: 18px;
+    margin-bottom: 18px;
+  }
+  .jaydeep  .card-message { border-color: rgba(232,201,106,0.2); }
+  .suresh   .card-message { border-color: rgba(136,216,176,0.2); }
+  .maams    .card-message { border-color: rgba(232,160,160,0.2); }
+
+  .card-sher {
+    text-align: center;
+    padding: 14px 16px;
+    border-radius: 2px;
+  }
+  .jaydeep  .card-sher { background: rgba(232,201,106,0.04); border: 1px solid rgba(232,201,106,0.08); }
+  .suresh   .card-sher { background: rgba(136,216,176,0.04); border: 1px solid rgba(136,216,176,0.08); }
+  .maams    .card-sher { background: rgba(232,160,160,0.04); border: 1px solid rgba(232,160,160,0.08); }
+
+  .card-sher p {
+    font-size: 0.97rem;
+    line-height: 2.0;
+    font-style: italic;
+  }
+  .jaydeep  .card-sher p { color: rgba(232,201,106,0.7); }
+  .suresh   .card-sher p { color: rgba(136,216,176,0.7); }
+  .maams    .card-sher p { color: rgba(232,160,160,0.7); }
+
+  /* ── QUALITIES LEARNED ── */
+  .learnings {
+    margin-bottom: 52px;
+    animation: arise 1s ease both;
+  }
+  .learn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .learn-item {
+    background: var(--gold-faint);
+    border: 1px solid rgba(232,201,106,0.1);
+    border-radius: 2px;
+    padding: 18px 14px;
+    text-align: center;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .learn-item:hover {
+    border-color: rgba(232,201,106,0.25);
+    background: rgba(232,201,106,0.06);
+  }
+  .learn-item .li-icon { font-size: 1.4rem; margin-bottom: 8px; display: block; }
+  .learn-item .li-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .learn-item .li-desc {
+    font-size: 0.75rem;
+    color: var(--cream-dim);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── FINAL GRATITUDE ── */
+  .gratitude {
+    text-align: center;
+    padding: 44px 36px;
+    background: var(--gold-faint);
+    border: 1px solid var(--gold-dim);
+    border-radius: 2px;
+    position: relative;
+    margin-bottom: 44px;
+    animation: arise 1s ease both;
+  }
+  .gratitude::before, .gratitude::after {
+    content: '🙏';
+    position: absolute;
+    font-size: 1rem;
+  }
+  .gratitude::before { top:14px; left:18px; }
+  .gratitude::after  { bottom:14px; right:18px; }
+
+  .gratitude .g-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(232,201,106,0.25);
+  }
+  .gratitude p {
+    font-size: 1.0rem;
+    line-height: 2.15;
+    color: var(--cream-dim);
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+  .gratitude p.highlight {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .gratitude p.italic {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: rgba(232,201,106,0.55);
+    margin-top: 18px;
+  }
+
+  /* ── SIGNATURE ── */
+  .signature-block {
+    text-align: center;
+    animation: arise 1s ease both;
+  }
+  .sig-divider {
+    display: flex; align-items: center; gap: 14px;
+    justify-content: center; margin-bottom: 22px;
+  }
+  .sig-divider span { display:block; height:1px; width:80px; background:linear-gradient(to right, transparent, var(--gold-dim), transparent); }
+  .sig-divider i { color:var(--gold); font-style:normal; }
+
+  .sig-name {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .sig-detail {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--gold-dim);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  .sig-hearts {
+    font-size: 1.4rem;
+    letter-spacing: 6px;
+    animation: heartbeat 2s ease infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.2); }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes arise {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .d1  { animation-delay: 0.2s; }
+  .d2  { animation-delay: 0.4s; }
+  .d3  { animation-delay: 0.6s; }
+  .d4  { animation-delay: 0.75s; }
+  .d5  { animation-delay: 0.9s; }
+  .d6  { animation-delay: 1.05s; }
+  .d7  { animation-delay: 1.2s; }
+  .d8  { animation-delay: 1.35s; }
+  .d9  { animation-delay: 1.5s; }
+  .d10 { animation-delay: 1.65s; }
+  .d11 { animation-delay: 1.8s; }
+  .d12 { animation-delay: 1.95s; }
+
+  @media (max-width: 580px) {
+    .page { padding: 40px 14px 60px; }
+    .teacher-card { padding: 26px 20px; }
+    .learn-grid { grid-template-columns: repeat(2, 1fr); }
+    .shloka-box { padding: 22px 18px; }
+    .gratitude { padding: 32px 20px; }
+    .card-top { flex-direction: column; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layers"></div>
+<div class="petals">
+  <span class="petal"></span><span class="petal"></span>
+  <span class="petal"></span><span class="petal"></span>
+  <span class="petal"></span><span class="petal"></span>
+</div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero d1">
+    <span class="diya">🪔</span>
+    <div class="hero-label">A Student's Gratitude · एक शिष्य का प्रणाम</div>
+    <h1>गुरुदेव को सादर प्रणाम</h1>
+    <h2>Thank You — From the Depth of My Heart</h2>
+    <div class="hero-rule">
+      <span></span><i>✦</i><span></span>
+    </div>
+  </div>
+
+  <!-- SHLOKA -->
+  <div class="shloka-box d2">
+    <p>गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः।</p>
+    <p>गुरुः साक्षात् परं ब्रह्म तस्मै श्री गुरवे नमः॥</p>
+    <div class="shloka-meaning">
+      गुरु ही ब्रह्मा हैं, गुरु ही विष्णु हैं, गुरु ही महादेव हैं —<br>
+      गुरु साक्षात् परमब्रह्म हैं, उन्हें मेरा सादर प्रणाम।
+    </div>
+  </div>
+
+  <!-- TEACHER CARDS -->
+  <div class="sec-divider d3">
+    <span class="ln l"></span>
+    <span class="label">✦ हमारे गुरुदेव · Our Beloved Teachers ✦</span>
+    <span class="ln r"></span>
+  </div>
+
+  <div class="teachers-grid">
+
+    <!-- SURESH SIR - CODING GURU -->
+    <div class="teacher-card jaydeep d4">
+      <div class="card-glow"></div>
+      <div class="card-top">
+        <div class="card-icon">👨‍💻</div>
+        <div class="card-meta">
+          <div class="card-name">Suresh Sir</div>
+          <div class="card-role">Coding Guru · मार्गदर्शक</div>
+        </div>
+      </div>
+      <div class="card-message">
+        Suresh Sir, आपने मुझे सिर्फ Coding नहीं सिखाई —
+        आपने मुझे सोचना सिखाया, समझना सिखाया।
+        हर Error में से रास्ता निकालना, हर Problem को Challenge की नज़र से देखना —
+        यह सब आपकी ही देन है। आपके बिना यह सफर अधूरा था।
+        आपका हर एक सबक मेरी ज़िंदगी में हमेशा काम आएगा।
+      </div>
+      <div class="card-sher">
+        <p>जो सीखा आपसे, वो किताबों में न था,</p>
+        <p>हर Line of Code में आपका प्यार छुपा था।</p>
+        <p>शुक्रिया Sir — आप मेरे पहले Coding Guru हैं।</p>
+      </div>
+    </div>
+
+    <!-- JAYDEEP BHAI - LIFE GURU -->
+    <div class="teacher-card suresh d5">
+      <div class="card-glow"></div>
+      <div class="card-top">
+        <div class="card-icon">🌟</div>
+        <div class="card-meta">
+          <div class="card-name">Jaydeep Bhai</div>
+          <div class="card-role">Life Guru · ज़िंदगी के मार्गदर्शक</div>
+        </div>
+      </div>
+      <div class="card-message">
+        Jaydeep Bhai, आपने हमें सिर्फ Subject नहीं पढ़ाया —
+        आपने Real Life की सच्चाइयाँ सिखाईं।
+        कैसे मुश्किलों में टिके रहना है, कैसे सही निर्णय लेना है,
+        कैसे एक अच्छा इंसान बनना है —
+        यह सब आपने अपने हर शब्द से हमें दिया।
+        आपकी बातें हमेशा दिल में गूँजती रहेंगी।
+      </div>
+      <div class="card-sher">
+        <p>आपने दिया ज़िंदगी का दीपक हमें,</p>
+        <p>अंधेरे में सही राह दिखाई हमें।</p>
+        <p>शुक्रिया Bhai — आप हमारे जीवन के असली गुरु हैं।</p>
+      </div>
+    </div>
+
+    <!-- ALL MA'AMS -->
+    <div class="teacher-card maams d6">
+      <div class="card-glow"></div>
+      <div class="card-top">
+        <div class="card-icon">🌸</div>
+        <div class="card-meta">
+          <div class="card-name">सभी Ma'am साहिबाएँ</div>
+          <div class="card-role">ममता की मूर्ति · Our Guiding Stars</div>
+        </div>
+      </div>
+      <div class="card-message">
+        हमारी सभी Ma'am को दिल से शुक्रिया —
+        आप सबने हमें एक माँ की तरह प्यार से पढ़ाया।
+        जब भी हम उलझे, आपने सुलझाया।
+        जब भी हम गिरे, आपने उठाया।
+        आपकी मेहनत, आपका धैर्य, आपका प्यार —
+        यह सब हमारे दिल में हमेशा के लिए बसा है।
+      </div>
+      <div class="card-sher">
+        <p>आपकी ममता में था एक माँ का प्यार,</p>
+        <p>हर सबक में था जीवन का सार।</p>
+        <p>शुक्रिया Ma'am — आप हमारी प्रेरणा हैं। 🌸</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- THINGS LEARNED -->
+  <div class="sec-divider d7">
+    <span class="ln l"></span>
+    <span class="label">✦ जो सीखा आपसे · What You Taught Me ✦</span>
+    <span class="ln r"></span>
+  </div>
+
+  <div class="learnings d7">
+    <div class="learn-grid">
+      <div class="learn-item">
+        <span class="li-icon">💻</span>
+        <div class="li-title">Coding &amp; Development</div>
+        <div class="li-desc">Programming की नींव, Logic बनाना, Real Projects बनाना सीखा</div>
+      </div>
+      <div class="learn-item">
+        <span class="li-icon">🧠</span>
+        <div class="li-title">सोचने का तरीका</div>
+        <div class="li-desc">हर Problem को अलग नज़रिए से देखना और Solve करना सीखा</div>
+      </div>
+      <div class="learn-item">
+        <span class="li-icon">🌱</span>
+        <div class="li-title">Real Life Values</div>
+        <div class="li-desc">Patience, Discipline और मेहनत की असली कीमत सीखी</div>
+      </div>
+      <div class="learn-item">
+        <span class="li-icon">🤝</span>
+        <div class="li-title">Teamwork &amp; Respect</div>
+        <div class="li-desc">साथ मिलकर काम करना और सबका सम्मान करना सीखा</div>
+      </div>
+      <div class="learn-item">
+        <span class="li-icon">🎯</span>
+        <div class="li-title">Goal Setting</div>
+        <div class="li-desc">सपने देखना और उन्हें पाने के लिए कड़ी मेहनत करना सीखा</div>
+      </div>
+      <div class="learn-item">
+        <span class="li-icon">❤️</span>
+        <div class="li-title">इंसानियत</div>
+        <div class="li-desc">अच्छा इंसान बनना सबसे बड़ी शिक्षा है — यह आपसे सीखा</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRATITUDE BOX -->
+  <div class="gratitude d8">
+    <div class="g-title">दिल की गहराई से — शुक्रिया 🙏</div>
+    <p>आप सबने जो दिया, वो कोई पैसों से नहीं खरीद सकता।</p>
+    <p class="highlight">आपका ज्ञान, आपका प्यार, आपका मार्गदर्शन —</p>
+    <p>यह मेरी सबसे बड़ी दौलत है।</p>
+    <p>मैंने जो भी गलतियाँ कीं, आपने माफ़ किया।</p>
+    <p>मैं जब भी भटका, आपने राह दिखाई।</p>
+    <p class="highlight">आप सिर्फ Teacher नहीं — आप मेरे Gurudev हैं।</p>
+    <p class="italic">"गुरु की कृपा से ही शिष्य का जीवन सँवरता है।"</p>
+    <p class="italic">— आपका कृतज्ञ शिष्य</p>
+  </div>
+
+  <!-- SIGNATURE -->
+  <div class="signature-block d9">
+    <div class="sig-divider">
+      <span></span><i>🪔</i><span></span>
+    </div>
+    <div class="sig-name">— Ravi Joshi</div>
+    <div class="sig-detail">BCA Semester 6 · Sahjanda College · 2026</div>
+    <div class="sig-hearts">❤️ 🙏 ❤️</div>
+  </div>
+
+</div>
+</body>
+</html>
